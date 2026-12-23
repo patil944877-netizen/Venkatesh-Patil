@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Tree Plantation & Monitoring System</title>
+  <style>
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --primary-bg: #e8f5e9;
+      --accent: #ef6c00;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --card: #ffffff;
+      --bg: #f4f7f5;
+      --danger: #c62828;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    body.large-text {
+      font-size: 18px;
+    }
+
+    /* Header & Navbar */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 0.55rem 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary-light);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #144918;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-bg);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    /* Container & Layout */
+    .container {
+      max-width: 1150px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Auth Screen */
+    .auth-wrapper {
+      max-width: 460px;
+      margin: 3rem auto;
+      background: var(--card);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--primary);
+    }
+
+    .auth-tabs {
+      display: flex;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .auth-tab {
+      flex: 1;
+      background: none;
+      border-radius: 0;
+      color: var(--muted);
+      padding: 0.6rem;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .auth-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--card);
+      padding: 0.6rem;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--text);
+      padding: 0.6rem 1.1rem;
+      border-radius: 7px;
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      padding: 1.2rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--primary-light);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-card h3 {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-card .value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.25rem;
+    }
+
+    /* Two-column sections */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1.35rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 1.2rem;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Feed & Event Cards */
+    .item-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: #fafafa;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--primary-bg);
+      color: var(--primary);
+    }
+
+    .badge-healthy { background: #dcfce7; color: #166534; }
+    .badge-water { background: #fef3c7; color: #92400e; }
+    .badge-critical { background: #fee2e2; color: #991b1b; }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .participants-list {
+      font-size: 0.84rem;
+      background: #fff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #eee;
+      margin: 0.6rem 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.75rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .alert {
+      padding: 0.7rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .demo-hint {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header>
+    <div>
+      <h1>🌱 Community Tree Plantation & Monitoring System</h1>
+      <p>Civic Green Coordination, Event Drives & Sapling Survival Tracking</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary btn-sm" onclick="toggleLargeText()">Aa Elderly / Large Text</button>
+      <div id="userHeaderInfo" class="hidden" style="display:flex; align-items:center; gap:0.6rem;">
+        <span id="welcomeUserText" style="font-weight:600; font-size:0.9rem;"></span>
+        <button class="btn-danger btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AUTHENTICATION VIEW (LOGIN & REGISTER FOR ALL) -->
+  <div id="authSection" class="container">
+    <div class="auth-wrapper">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+        <button id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <div id="authError" class="alert hidden"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Email or Student USN</label>
+          <input type="text" id="loginEmail" placeholder="e.g., venkatesh@bec.edu or 2BA25CS178" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Sign In to Platform</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email or USN (Unique Login ID)</label>
+          <input type="text" id="regEmail" placeholder="e.g., vijay@bec.edu or 2BA25CS183" required />
+        </div>
+        <div class="form-group">
+          <label for="regWard">Ward / College / Locality</label>
+          <input type="text" id="regWard" placeholder="e.g., Bagalkote Ward 12 / BEC Campus" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Create a password" required />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Register & Enter</button>
+      </form>
+
+      <div class="demo-hint">
+        <strong>Instant Demo Login:</strong><br />
+        ID: <code>2BA25CS178</code> &nbsp;|&nbsp; Password: <code>1234</code><br />
+        <em>(Or create any new citizen/student account above)</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION DASHBOARD -->
+  <div id="appSection" class="container hidden">
+    <!-- Global Community Impact Summary -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>Total Community Trees</h3>
+        <div class="value" id="statTotalTrees">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Active Plantation Events</h3>
+        <div class="value" id="statTotalEvents">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Your Trees Planted</h3>
+        <div class="value" id="statMyTrees">0</div>
+      </div>
+      <div class="stat-card">
+        <h3>Your Events Attended</h3>
+        <div class="value" id="statMyEvents">0</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="nav-btn active" onclick="showTab('eventsTab', this)">📅 Plantation Events & Participation</button>
+      <button class="nav-btn" onclick="showTab('treesTab', this)">🌳 Plant & Monitor Trees</button>
+      <button class="nav-btn" onclick="showTab('postsTab', this)">📢 Community Posts</button>
+      <button class="nav-btn" onclick="showTab('accountTab', this)">👤 My Account Record</button>
+    </div>
+
+    <!-- TAB 1: PLANTATION EVENTS & PARTICIPATION -->
+    <div id="eventsTab" class="tab-content">
+      <div class="grid-2">
+        <!-- Create Event Form -->
+        <div class="card">
+          <h2>➕ Create a Plantation Event</h2>
+          <form onsubmit="createEvent(event)">
+            <div class="form-group">
+              <label>Event Title</label>
+              <input type="text" id="eventTitle" placeholder="e.g., Sunday Campus Green Drive" required />
+            </div>
+            <div class="form-group">
+              <label>Location / Ward</label>
+              <input type="text" id="eventLocation" placeholder="e.g., Navanagar Sector 4, Bagalkote" required />
+            </div>
+            <div class="form-group">
+              <label>Event Date</label>
+              <input type="date" id="eventDate" required />
+            </div>
+            <div class="form-group">
+              <label>Target Saplings & Native Species</label>
+              <input type="text" id="eventSpecies" placeholder="e.g., 50 Saplings (Neem, Banyan, Pongamia)" required />
+            </div>
+            <div class="form-group">
+              <label>Description & Instructions</label>
+              <textarea id="eventDesc" rows="3" placeholder="Reporting time, tools provided, watering plan..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Publish Plantation Event</button>
+          </form>
+        </div>
+
+        <!-- All Events Feed -->
+        <div class="card">
+          <h2>🌍 Upcoming & Active Plantation Events</h2>
+          <div id="eventsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LOG & MONITOR SAPLINGS -->
+    <div id="treesTab" class="tab-content hidden">
+      <div class="grid-2">
+        <!-- Log a New Tree Form -->
+        <div class="card">
+          <h2>🌱 Register a Planted Sapling</h2>
+          <form onsubmit="logTree(event)">
+            <div class="form-group">
+              <label>Tree Species (Native Recommended)</label>
+              <select id="treeSpecies" required>
+                <option value="Neem (Azadirachta indica)">Neem (Azadirachta indica)</option>
+                <option value="Banyan (Ficus benghalensis)">Banyan (Ficus benghalensis)</option>
+                <option value="Peepal (Ficus religiosa)">Peepal (Ficus religiosa)</option>
+                <option value="Pongamia / Honge (Millettia pinnata)">Pongamia / Honge</option>
+                <option value="Jamun (Syzygium cumini)">Jamun (Syzygium cumini)</option>
+                <option value="Tamarind (Tamarindus indica)">Tamarind (Tamarindus indica)</option>
+                <option value="Mango (Mangifera indica)">Mango (Mangifera indica)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Linked Plantation Event (Optional)</label>
+              <select id="treeEventSelect">
+                <option value="Independent Plantation">-- Independent / Individual Plantation --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Exact Location / Geo-Tag Landmark</label>
+              <input type="text" id="treeLocation" placeholder="e.g., Near Main Gate Block B, Ward 10" required />
+            </div>
+            <div class="form-group">
+              <label>Initial Health & Care Status</label>
+              <select id="treeStatus">
+                <option value="Healthy">Healthy & Watered</option>
+                <option value="Needs Watering">Needs Watering</option>
+                <option value="Needs Tree-Guard">Needs Tree-Guard Protection</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Save Tree to Registry (+20 Green Points)</button>
+          </form>
+        </div>
+
+        <!-- Community Tree Registry -->
+        <div class="card">
+          <h2>📋 Community Sapling Survival Registry</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sapling ID</th>
+                  <th>Species & Location</th>
+                  <th>Planted By</th>
+                  <th>Status & Last Care</th>
+                  <th>Monitor Action</th>
+                </tr>
+              </thead>
+              <tbody id="allTreesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: COMMUNITY POSTS & UPDATES -->
+    <div id="postsTab" class="tab-content hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h2>✍️ Share a Community Post / Field Update</h2>
+          <form onsubmit="createPost(event)">
+            <div class="form-group">
+              <label>Post Category</label>
+              <select id="postCategory">
+                <option value="Drive Update">Plantation Drive Update</option>
+                <option value="Watering Alert">Watering / Care Needed</option>
+                <option value="Nursery Availability">Nursery Sapling Availability</option>
+                <option value="Success Story">Sapling Growth Milestone</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="postTitle" placeholder="e.g., 30 Neem saplings available at Ward 5 Nursery" required />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea id="postBody" rows="4" placeholder="Write your update for community volunteers..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Post to Community Board</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>📰 Community Wall & Field Reports</h2>
+          <div id="postsFeed"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PERSONAL ACCOUNT RECORD (EVENTS ATTENDED & TREES PLANTED) -->
+    <div id="accountTab" class="tab-content hidden">
+      <div class="card" style="background: var(--primary-bg); border-left: 5px solid var(--primary);">
+        <h2 style="border-bottom-color: #c8e6c9;">🏅 Volunteer Profile & Impact Record</h2>
+        <p id="profileDetails" style="font-size: 0.98rem;"></p>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
+        <!-- Record of Events Attended / Created -->
+        <div class="card">
+          <h2>📅 My Events Attended & Organized</h2>
+          <div id="myEventsRecordList"></div>
+        </div>
+
+        <!-- Record of Trees Planted by User -->
+        <div class="card">
+          <h2>🌳 My Planted Trees Record</h2>
+          <div id="myTreesRecordList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. INITIAL DEMO DATA & LOCALSTORAGE SETUP
+    // ==========================================
+    const STORAGE_KEYS = {
+      USERS: 'ctps_users_v1',
+      CURRENT_USER: 'ctps_current_user_v1',
+      EVENTS: 'ctps_events_v1',
+      TREES: 'ctps_trees_v1',
+      POSTS: 'ctps_posts_v1'
+    };
+
+    function seedInitialData() {
+      if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
+        const defaultUsers = [
+          {
+            id: 'u1',
+            name: 'Venkatesh Patil',
+            email: '2BA25CS178',
+            ward: 'BEC Campus, Bagalkote',
+            password: '1234'
+          },
+          {
+            id: 'u2',
+            name: 'Vijaykumar Puranikmath',
+            email: '2BA25CS183',
+            ward: 'Navanagar, Bagalkote',
+            password: '1234'
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(defaultUsers));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.EVENTS)) {
+        const defaultEvents = [
+          {
+            id: 'EVT-101',
+            title: 'BEC Campus Green Belt Plantation Drive',
+            location: 'Basaveshwar Engineering College Ground, Bagalkote',
+            date: '2026-12-20',
+            species: '60 Saplings (Neem, Honge, Banyan)',
+            description: 'Join CSE student volunteers for morning sapling plantation and tree-guard installation.',
+            organizerId: 'u1',
+            organizerName: 'Venkatesh Patil',
+            participants: [
+              { userId: 'u1', userName: 'Venkatesh Patil', userEmail: '2BA25CS178' },
+              { userId: 'u2', userName: 'Vijaykumar Puranikmath', userEmail: '2BA25CS183' }
+            ]
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(defaultEvents));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.TREES)) {
+        const defaultTrees = [
+          {
+            id: 'TREE-1001',
+            species: 'Neem (Azadirachta indica)',
+            eventName: 'BEC Campus Green Belt Plantation Drive',
+            location: 'Near CSE Department Block, Bagalkote',
+            status: 'Healthy',
+            plantedById: 'u1',
+            plantedByName: 'Venkatesh Patil',
+            plantedDate: '2026-12-10',
+            lastWatered: '2026-12-13'
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.TREES, JSON.stringify(defaultTrees));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.POSTS)) {
+        const defaultPosts = [
+          {
+            id: 'POST-1',
+            category: 'Nursery Availability',
+            title: 'Free Native Saplings Ready for Ward Volunteers',
+            body: 'Local Bagalkote nursery has 100 Neem and Jamun saplings ready for weekend community drives. Create an event and register your volunteers!',
+            authorName: 'Venkatesh Patil',
+            authorWard: 'BEC Campus, Bagalkote',
+            createdAt: '2026-12-12 10:30 AM'
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.POSTS, JSON.stringify(defaultPosts));
+      }
+    }
+
+    function getData(key) {
+      return JSON.parse(localStorage.getItem(key) || '[]');
+    }
+
+    function setData(key, data) {
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function getCurrentUser() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_USER) || 'null');
+    }
+
+    // ==========================================
+    // 2. AUTHENTICATION (LOGIN / REGISTER)
+    // ==========================================
+    function switchAuthTab(mode) {
+      const errorBox = document.getElementById('authError');
+      errorBox.classList.add('hidden');
+      if (mode === 'login') {
+        document.getElementById('tabLogin').classList.add('active');
+        document.getElementById('tabRegister').classList.remove('active');
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('registerForm').classList.add('hidden');
+      } else {
+        document.getElementById('tabRegister').classList.add('active');
+        document.getElementById('tabLogin').classList.remove('active');
+        document.getElementById('registerForm').classList.remove('hidden');
+        document.getElementById('loginForm').classList.add('hidden');
+      }
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authError');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      const users = getData(STORAGE_KEYS.USERS);
+
+      const user = users.find(
+        u => u.email.toLowerCase() === email.toLowerCase() && u.password === password
+      );
+
+      if (!user) {
+        showAuthError('Invalid Email/USN or Password. Please try again or create an account.');
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(user));
+      initApp();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const ward = document.getElementById('regWard').value.trim();
+      const password = document.getElementById('regPassword').value.trim();
+
+      const users = getData(STORAGE_KEYS.USERS);
+      if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        showAuthError('An account with this Email or USN already exists. Please sign in.');
+        return;
+      }
+
+      const newUser = {
+        id: 'u-' + Date.now(),
+        name,
+        email,
+        ward,
+        password
+      };
+
+      users.push(newUser);
+      setData(STORAGE_KEYS.USERS, users);
+      localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(newUser));
+      initApp();
+    }
+
+    function logout() {
+      localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+      document.getElementById('appSection').classList.add('hidden');
+      document.getElementById('userHeaderInfo').classList.add('hidden');
+      document.getElementById('authSection').classList.remove('hidden');
+    }
+
+    // ==========================================
+    // 3. EVENTS CREATION & PARTICIPATION
+    // ==========================================
+    function createEvent(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const events = getData(STORAGE_KEYS.EVENTS);
+
+      const newEvent = {
+        id: 'EVT-' + Math.floor(100 + Math.random() * 900),
+        title: document.getElementById('eventTitle').value.trim(),
+        location: document.getElementById('eventLocation').value.trim(),
+        date: document.getElementById('eventDate').value,
+        species: document.getElementById('eventSpecies').value.trim(),
+        description: document.getElementById('eventDesc').value.trim(),
+        organizerId: user.id,
+        organizerName: user.name,
+        // Creator is automatically registered as the first participant
+        participants: [{ userId: user.id, userName: user.name, userEmail: user.email }]
+      };
+
+      events.unshift(newEvent);
+      setData(STORAGE_KEYS.EVENTS, events);
+      e.target.reset();
+      renderAll();
+      alert('Plantation event published! You are automatically added to the participation list.');
+    }
+
+    function toggleParticipation(eventId) {
+      const user = getCurrentUser();
+      const events = getData(STORAGE_KEYS.EVENTS);
+      const target = events.find(ev => ev.id === eventId);
+      if (!target) return;
+
+      const idx = target.participants.findIndex(p => p.userId === user.id);
+      if (idx === -1) {
+        target.participants.push({ userId: user.id, userName: user.name, userEmail: user.email });
+      } else {
+        target.participants.splice(idx, 1);
+      }
+
+      setData(STORAGE_KEYS.EVENTS, events);
+      renderAll();
+    }
+
+    // ==========================================
+    // 4. TREE PLANTATION & MONITORING LOGS
+    // ==========================================
+    function logTree(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const trees = getData(STORAGE_KEYS.TREES);
+      const today = new Date().toISOString().split('T')[0];
+
+      const newTree = {
+        id: 'TREE-' + Math.floor(1000 + Math.random() * 9000),
+        species: document.getElementById('treeSpecies').value,
+        eventName: document.getElementById('treeEventSelect').value,
+        location: document.getElementById('treeLocation').value.trim(),
+        status: document.getElementById('treeStatus').value,
+        plantedById: user.id,
+        plantedByName: user.name,
+        plantedDate: today,
+        lastWatered: today
+      };
+
+      trees.unshift(newTree);
+      setData(STORAGE_KEYS.TREES, trees);
+      e.target.reset();
+      renderAll();
+      alert('Sapling registered under your account! (+20 Green Points)');
+    }
+
+    function logCareCheckIn(treeId) {
+      const trees = getData(STORAGE_KEYS.TREES);
+      const tree = trees.find(t => t.id === treeId);
+      if (!tree) return;
+
+      tree.status = 'Healthy';
+      tree.lastWatered = new Date().toISOString().split('T')[0];
+      setData(STORAGE_KEYS.TREES, trees);
+      renderAll();
+    }
+
+    // ==========================================
+    // 5. COMMUNITY POSTS
+    // ==========================================
+    function createPost(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const posts = getData(STORAGE_KEYS.POSTS);
+
+      const newPost = {
+        id: 'POST-' + Date.now(),
+        category: document.getElementById('postCategory').value,
+        title: document.getElementById('postTitle').value.trim(),
+        body: document.getElementById('postBody').value.trim(),
+        authorName: user.name,
+        authorWard: user.ward,
+        createdAt: new Date().toLocaleString()
+      };
+
+      posts.unshift(newPost);
+      setData(STORAGE_KEYS.POSTS, posts);
+      e.target.reset();
+      renderAll();
+    }
+
+    // ==========================================
+    // 6. RENDERING UI & PERSONAL ACCOUNT RECORDS
+    // ==========================================
+    function renderAll() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const events = getData(STORAGE_KEYS.EVENTS);
+      const trees = getData(STORAGE_KEYS.TREES);
+      const posts = getData(STORAGE_KEYS.POSTS);
+
+      // Personal Records Filter
+      const myEvents = events.filter(
+        ev => ev.organizerId === user.id || ev.participants.some(p => p.userId === user.id)
+      );
+      const myTrees = trees.filter(t => t.plantedById === user.id);
+
+      // Update Top Stats
+      document.getElementById('statTotalTrees').textContent = trees.length;
+      document.getElementById('statTotalEvents').textContent = events.length;
+      document.getElementById('statMyTrees').textContent = myTrees.length;
+      document.getElementById('statMyEvents').textContent = myEvents.length;
+
+      // Populate Event Dropdown inside Tree Form
+      const eventSelect = document.getElementById('treeEventSelect');
+      eventSelect.innerHTML = `<option value="Independent Plantation">-- Independent / Individual Plantation --</option>` +
+        events.map(ev => `<option value="${ev.title}">${ev.title} (${ev.date})</option>`).join('');
+
+      // Render Events List
+      const eventsListEl = document.getElementById('eventsList');
+      eventsListEl.innerHTML = events.length === 0
+        ? '<p class="meta">No plantation events scheduled yet. Create one on the left!</p>'
+        : events.map(ev => {
+            const isJoined = ev.participants.some(p => p.userId === user.id);
+            const participantNames = ev.participants.map(p => p.userName).join(', ') || 'None yet';
+            return `
+              <div class="item-card">
+                <div class="item-header">
+                  <span class="item-title">${ev.title}</span>
+                  <span class="badge">${ev.date}</span>
+                </div>
+                <div class="meta">
+                  📍 <strong>Location:</strong> ${ev.location} &nbsp;|&nbsp;
+                  🌱 <strong>Plan:</strong> ${ev.species} &nbsp;|&nbsp;
+                  👤 <strong>Host:</strong> ${ev.organizerName}
+                </div>
+                <p style="font-size:0.92rem; margin-bottom:0.6rem;">${ev.description}</p>
+                <div class="participants-list">
+                  <strong>Participants (${ev.participants.length}):</strong> ${participantNames}
+                </div>
+                <button
+                  class="${isJoined ? 'btn-secondary' : 'btn-primary'} btn-sm"
+                  onclick="toggleParticipation('${ev.id}')">
+                  ${isJoined ? '✅ Participating (Click to Leave)' : '✋ Participate in This Event'}
+                </button>
+              </div>
+            `;
+          }).join('');
+
+      // Render Community Trees Table
+      const treesBody = document.getElementById('allTreesTableBody');
+      treesBody.innerHTML = trees.map(t => {
+        const badgeClass = t.status === 'Healthy'
+          ? 'badge-healthy'
+          : (t.status === 'Needs Watering' ? 'badge-water' : 'badge-critical');
+        return `
+          <tr>
+            <td><strong>${t.id}</strong><br><small class="meta">${t.plantedDate}</small></td>
+            <td><strong>${t.species}</strong><br><small>${t.location}</small><br><small class="meta">Event: ${t.eventName}</small></td>
+            <td>${t.plantedByName}</td>
+            <td>
+              <span class="badge ${badgeClass}">${t.status}</span><br>
+              <small class="meta">Last Care: ${t.lastWatered}</small>
+            </td>
+            <td>
+              <button class="btn-secondary btn-sm" onclick="logCareCheckIn('${t.id}')">💧 Log Watering</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Render Community Posts
+      const postsFeedEl = document.getElementById('postsFeed');
+      postsFeedEl.innerHTML = posts.map(p => `
+        <div class="item-card">
+          <div class="item-header">
+            <span class="item-title">${p.title}</span>
+            <span class="badge">${p.category}</span>
+          </div>
+          <div class="meta">Posted by <strong>${p.authorName}</strong> (${p.authorWard}) • ${p.createdAt}</div>
+          <p style="font-size:0.93rem;">${p.body}</p>
+        </div>
+      `).join('');
+
+      // Render Tab 4: Personal Account Record
+      const greenPoints = (myTrees.length * 20) + (myEvents.length * 15);
+      document.getElementById('profileDetails').innerHTML = `
+        <strong>Name:</strong> ${user.name} &nbsp;|&nbsp;
+        <strong>Login ID / USN:</strong> ${user.email} &nbsp;|&nbsp;
+        <strong>Ward / Locality:</strong> ${user.ward} &nbsp;|&nbsp;
+        <strong>Green Points:</strong> <span class="badge" style="font-size:0.9rem;">⭐ ${greenPoints} pts</span>
+      `;
+
+      // My Events Record
+      const myEventsEl = document.getElementById('myEventsRecordList');
+      myEventsEl.innerHTML = myEvents.length === 0
+        ? '<p class="meta">You have not joined or created any plantation events yet.</p>'
+        : myEvents.map(ev => {
+            const role = ev.organizerId === user.id ? 'Organizer & Participant' : 'Volunteer Participant';
+            return `
+              <div class="item-card">
+                <div class="item-header">
+                  <span class="item-title">${ev.title}</span>
+                  <span class="badge">${role}</span>
+                </div>
+                <div class="meta">📅 ${ev.date} &nbsp;|&nbsp; 📍 ${ev.location}</div>
+                <div style="font-size:0.86rem;">Target: ${ev.species} • Total Volunteers: ${ev.participants.length}</div>
+              </div>
+            `;
+          }).join('');
+
+      // My Planted Trees Record
+      const myTreesEl = document.getElementById('myTreesRecordList');
+      myTreesEl.innerHTML = myTrees.length === 0
+        ? '<p class="meta">You have not logged any planted trees under your account yet.</p>'
+        : myTrees.map(t => `
+            <div class="item-card">
+              <div class="item-header">
+                <span class="item-title">${t.species} (${t.id})</span>
+                <span class="badge badge-healthy">${t.status}</span>
+              </div>
+              <div class="meta">📍 ${t.location} &nbsp;|&nbsp; Planted on: ${t.plantedDate}</div>
+              <div style="font-size:0.86rem; margin-bottom:0.5rem;">Drive: ${t.eventName} • Last Watered: ${t.lastWatered}</div>
+              <button class="btn-secondary btn-sm" onclick="logCareCheckIn('${t.id}')">💧 Record Watering / Health Check</button>
+            </div>
+          `).join('');
+    }
+
+    // ==========================================
+    // 7. NAVIGATION & ACCESSIBILITY
+    // ==========================================
+    function showTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.remove('hidden');
+      btn.classList.add('active');
+    }
+
+    function toggleLargeText() {
+      document.body.classList.toggle('large-text');
+    }
+
+    function initApp() {
+      seedInitialData();
+      const user = getCurrentUser();
+      if (user) {
+        document.getElementById('authSection').classList.add('hidden');
+        document.getElementById('appSection').classList.remove('hidden');
+        document.getElementById('userHeaderInfo').classList.remove('hidden');
+        document.getElementById('welcomeUserText').textContent = `👤 ${user.name} (${user.email})`;
+        renderAll();
+      } else {
+        document.getElementById('authSection').classList.remove('hidden');
+        document.getElementById('appSection').classList.add('hidden');
+      }
+    }
+
+    // Initialize on load
+    initApp();
+  </script>
+</body>
+</html>
